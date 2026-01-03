@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Five Nights At Ais</title>
+    <style>
+        body, html { margin: 0; padding: 0; overflow: hidden; background: black; color: white; font-family: sans-serif; }
+        #game-container { position: relative; width: 100vw; height: 100vh; }
+        #office { display: flex; width: 200vw; height: 100vh; transition: transform 0.1s ease-out; background: #222; }
+        .overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; display: none; flex-direction: column; justify-content: center; align-items: center; background: rgba(0,0,0,0.9); z-index: 10; }
+        .visible { display: flex; }
+        .btn-bottom { position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%); padding: 15px; cursor: pointer; }
+        .door-btn { position: absolute; bottom: 100px; padding: 10px; background: #444; color: white; border: 2px solid white; cursor: pointer; }
+    </style>
+</head>
+<body>
+<div id="game-container">
+    <div id="menu-screen" class="overlay visible">
+        <h1>Five Nights At Ais</h1>
+        <button onclick="startGame()">START GAME</button>
+    </div>
+
+    <div id="office">
+        <div style="flex: 1; background: #1a1a1a; display: flex; align-items: center; justify-content: center;">LEFT DOOR</div>
+        <div style="flex: 1; background: #333; display: flex; align-items: center; justify-content: center;">OFFICE CENTER</div>
+        <div style="flex: 1; background: #1a1a1a; display: flex; align-items: center; justify-content: center;">RIGHT DOOR</div>
+    </div>
+
+    <button style="left: 5%;" class="door-btn" onclick="toggleDoor('Left')">LEFT DOOR</button>
+    <button style="right: 5%;" class="door-btn" onclick="toggleDoor('Right')">RIGHT DOOR</button>
+    <button class="btn-bottom" onclick="triggerDeath()">DEBUG: TRIGGER DEATH</button>
+
+    <div id="death-screen" class="overlay">
+        <h1 style="color: red;">YOU DIED</h1>
+        <button onclick="location.reload()">RESTART</button>
+    </div>
+</div>
+
+<script>
+    const office = document.getElementById('office');
+    const menu = document.getElementById('menu-screen');
+    const deathScreen = document.getElementById('death-screen');
+
+    document.addEventListener('mousemove', (e) => {
+        const percent = e.clientX / window.innerWidth;
+        office.style.transform = `translateX(-${percent * 100}vw)`;
+    });
+
+    function startGame() { menu.classList.remove('visible'); }
+    function toggleDoor(side) { console.log(side + " door closed."); }
+    function triggerDeath() { deathScreen.classList.add('visible'); }
+</script>
+</body>
+</html>
